@@ -1,16 +1,26 @@
+
 package com.incident.app;
+
+import com.incident.config.DatabaseConnection;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println("==================================");
-        System.out.println(" INCIDENT WORKFLOW MANAGEMENT");
-        System.out.println("==================================");
+        System.out.println("Connecting to MySQL...");
 
-        System.out.println("Application Started Successfully!");
-        System.out.println("Project: Incident Workflow Management System");
-        System.out.println("Technology: Core Java + Maven");
+        try (Connection connection =
+                     DatabaseConnection.getConnection()) {
 
+            System.out.println("MySQL Connection Successful!");
+            System.out.println("Database: "
+                    + connection.getCatalog());
+
+        } catch (SQLException e) {
+            System.out.println("Database Connection Failed!");
+            e.printStackTrace();
+        }
     }
 }
